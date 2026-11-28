@@ -3,9 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portfolio of Abdulaziz, a Software Engineering student at KFUPM: projects, GitHub repositories and contact form.">
-  <title>Abdulaziz | Portfolio</title>
+  <meta name="description" content="Portfolio of Abdulaziz Alkhatib, a Software Engineering student at KFUPM: projects, live GitHub repositories and a contact form.">
+  <meta property="og:title" content="Abdulaziz Alkhatib | Portfolio">
+  <meta property="og:description" content="Software engineering student building things for the web.">
+  <meta property="og:type" content="website">
+  <title>Abdulaziz Alkhatib | Portfolio</title>
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <!-- Open the connection to GitHub early, so the repository list arrives sooner -->
+  <link rel="preconnect" href="https://api.github.com" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -24,13 +29,18 @@
   </header>
 
   <main>
-    <section id="about" class="section">
+    <section id="about" class="section hero">
       <h1 id="greeting">Hello, I'm Abdulaziz</h1>
       <p class="tagline">Software engineering student building things for the web.</p>
-      <p>
+      <p class="hero-text">
         I study Software Engineering at KFUPM. I enjoy learning web technologies
-        and turning ideas into simple, useful applications. This portfolio is my
-        starting point and will grow with each assignment.
+        and turning ideas into simple, useful applications. This site collects
+        what I have built so far, from my first responsive page to a React
+        course project.
+      </p>
+      <p class="hero-actions">
+        <a class="button" href="#projects">See my projects</a>
+        <a class="button button-outline" href="#contact">Get in touch</a>
       </p>
 
       <form id="visitor-form" class="visitor-form">
@@ -52,7 +62,11 @@
         <li>HTML</li>
         <li>CSS</li>
         <li>JavaScript</li>
-        <li>Git</li>
+        <li>React</li>
+        <li>Git and GitHub</li>
+        <li>Responsive design</li>
+        <li>REST APIs</li>
+        <li>Accessibility</li>
       </ul>
     </section>
 
@@ -66,7 +80,6 @@
           <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
           <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web</button>
           <button type="button" class="filter-btn" data-filter="design" aria-pressed="false">Design</button>
-          <button type="button" class="filter-btn" data-filter="tools" aria-pressed="false">Tools</button>
         </div>
         <div class="selects">
           <div>
@@ -93,38 +106,60 @@
         </p>
       </div>
 
+      <!-- Each card carries its filter and sort data in data- attributes.
+           The search reads only the .card-text part, not the links. -->
       <div class="projects">
-        <article class="card" data-category="web" data-level="beginner" data-date="2026-02-10">
-          <img src="assets/images/project1.svg" alt="Placeholder for Project One" width="600" height="300" loading="lazy">
-          <span class="tag">Web</span>
-          <span class="tag">Beginner</span>
-          <h3>Project One</h3>
-          <p>A short description of my first project, built with HTML, CSS and JavaScript.</p>
-          <time datetime="2026-02-10">February 2026</time>
+        <article class="card" data-category="web" data-level="advanced" data-date="2026-11-28">
+          <img src="assets/images/portfolio-final.svg" alt="" width="600" height="300" loading="lazy">
+          <div class="card-text">
+            <p class="tags"><span class="tag">Web</span><span class="tag">Advanced</span></p>
+            <h3>This portfolio</h3>
+            <p>The site you are looking at. One state store, live GitHub data with caching, and a command palette, written without any framework.</p>
+            <p class="card-tech">HTML · CSS · JavaScript · GitHub API</p>
+          </div>
+          <p class="card-footer">
+            <time datetime="2026-11-28">November 2026</time>
+            <a href="https://github.com/Aziz-KFUPM/202372090-Abdulaziz-assignment4" target="_blank" rel="noopener">View code<span class="visually-hidden"> of this portfolio</span></a>
+          </p>
         </article>
-        <article class="card" data-category="design" data-level="beginner" data-date="2026-05-18">
-          <img src="assets/images/project2.svg" alt="Placeholder for Project Two" width="600" height="300" loading="lazy">
-          <span class="tag">Design</span>
-          <span class="tag">Beginner</span>
-          <h3>Project Two</h3>
-          <p>A short description of my second project, focused on responsive design.</p>
-          <time datetime="2026-05-18">May 2026</time>
+        <article class="card" data-category="web" data-level="advanced" data-date="2026-11-14">
+          <img src="assets/images/heatshield.svg" alt="" width="600" height="300" loading="lazy">
+          <div class="card-text">
+            <p class="tags"><span class="tag">Web</span><span class="tag">Advanced</span></p>
+            <h3>HeatShield</h3>
+            <p>A front-end prototype that helps outdoor-work companies plan shifts around heat risk, with separate screens for workers, supervisors and administrators.</p>
+            <p class="card-tech">React · JavaScript · CSS</p>
+          </div>
+          <p class="card-footer">
+            <time datetime="2026-11-14">November 2026</time>
+            <a href="https://github.com/Aziz-KFUPM/SWE-363-Project" target="_blank" rel="noopener">View code<span class="visually-hidden"> of HeatShield</span></a>
+          </p>
         </article>
-        <article class="card" data-category="tools" data-level="advanced" data-date="2026-09-02">
-          <img src="assets/images/project3.svg" alt="Placeholder for Project Three" width="600" height="300" loading="lazy">
-          <span class="tag">Tools</span>
-          <span class="tag">Advanced</span>
-          <h3>Project Three</h3>
-          <p>A short description of a small tool or script, for example one written in Python.</p>
-          <time datetime="2026-09-02">September 2026</time>
+        <article class="card" data-category="web" data-level="beginner" data-date="2026-10-25">
+          <img src="assets/images/portfolio-v2.svg" alt="" width="600" height="300" loading="lazy">
+          <div class="card-text">
+            <p class="tags"><span class="tag">Web</span><span class="tag">Beginner</span></p>
+            <h3>Portfolio v2</h3>
+            <p>The second version of this site: a project filter and search, repositories loaded from the GitHub API, form feedback and animations.</p>
+            <p class="card-tech">HTML · CSS · JavaScript</p>
+          </div>
+          <p class="card-footer">
+            <time datetime="2026-10-25">October 2026</time>
+            <a href="https://github.com/Aziz-KFUPM/202372090-AbdulazizAlkhatib-assignment-2" target="_blank" rel="noopener">View code<span class="visually-hidden"> of Portfolio v2</span></a>
+          </p>
         </article>
-        <article class="card" data-category="web" data-level="advanced" data-date="2026-10-20">
-          <img src="assets/images/project4.svg" alt="Placeholder for Project Four" width="600" height="300" loading="lazy">
-          <span class="tag">Web</span>
-          <span class="tag">Advanced</span>
-          <h3>Project Four</h3>
-          <p>A short description of a web app that uses JavaScript and a public API.</p>
-          <time datetime="2026-10-20">October 2026</time>
+        <article class="card" data-category="design" data-level="beginner" data-date="2026-09-19">
+          <img src="assets/images/portfolio-v1.svg" alt="" width="600" height="300" loading="lazy">
+          <div class="card-text">
+            <p class="tags"><span class="tag">Design</span><span class="tag">Beginner</span></p>
+            <h3>Portfolio v1</h3>
+            <p>Where it started: a mobile-first page laid out with Flexbox and Grid, with a dark theme and a checked contact form.</p>
+            <p class="card-tech">HTML · CSS</p>
+          </div>
+          <p class="card-footer">
+            <time datetime="2026-09-19">September 2026</time>
+            <a href="https://github.com/Aziz-KFUPM/202372090-Abdulaziz-assignment1" target="_blank" rel="noopener">View code<span class="visually-hidden"> of Portfolio v1</span></a>
+          </p>
         </article>
       </div>
       <p id="projects-empty" class="empty" hidden>No projects found. Try another word or click "Reset filters".</p>
@@ -140,13 +175,21 @@
 
     <section id="contact" class="section">
       <h2>Contact</h2>
+      <p>
+        Have a question or an idea? The best way to reach me is on
+        <a href="https://github.com/Aziz-KFUPM" target="_blank" rel="noopener">GitHub</a>.
+      </p>
+      <p class="form-note">
+        This form is a demo: it checks what you type, but the site has no
+        server, so nothing is sent.
+      </p>
       <form id="contact-form" novalidate>
         <label for="name">Name</label>
-        <input type="text" id="name" name="name" required aria-describedby="name-error">
+        <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error">
         <small class="field-error" id="name-error"></small>
 
         <label for="email">Email</label>
-        <input type="email" id="email" name="email" required aria-describedby="email-error">
+        <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error">
         <small class="field-error" id="email-error"></small>
 
         <label for="message">Message</label>
@@ -161,7 +204,11 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; 2026 Abdulaziz. All rights reserved.</p>
+    <p>
+      &copy; 2026 Abdulaziz Alkhatib ·
+      <a href="https://github.com/Aziz-KFUPM" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="#about">Back to top</a>
+    </p>
     <p id="visit-timer"></p>
   </footer>
 

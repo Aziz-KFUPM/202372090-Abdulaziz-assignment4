@@ -191,6 +191,12 @@ function cardTitle(card) {
   return card.querySelector("h3").textContent;
 }
 
+// The search looks at the title, tags, description and technologies, but not
+// at the "View code" link, which is the same on every card
+function cardSearchText(card) {
+  return card.querySelector(".card-text").textContent.toLowerCase();
+}
+
 // Wait until the visitor stops typing before running fn, so it doesn't run on every key
 function debounce(fn, delay) {
   let timer;
@@ -220,7 +226,7 @@ function renderProjects() {
   projectCards.forEach(function (card) {
     const matchesCategory = state.category === "all" || card.dataset.category === state.category;
     const matchesLevel = state.level === "all" || card.dataset.level === state.level;
-    const matchesSearch = card.textContent.toLowerCase().includes(query);
+    const matchesSearch = cardSearchText(card).includes(query);
     card.hidden = !(matchesCategory && matchesLevel && matchesSearch);
     if (!card.hidden) {
       visibleCount++;
@@ -486,7 +492,8 @@ form.addEventListener("submit", function (event) {
     return;
   }
 
-  showFormStatus("Thanks, " + form.elements.name.value.trim() + "! Your message was received.", "success");
+  // There is no server, so the message says honestly that nothing was sent
+  showFormStatus("Thanks, " + form.elements.name.value.trim() + "! Your message passed every check. This is a demo form, so nothing was sent.", "success");
   form.reset();
   updateMessageCount();
   prefillContactName();

@@ -1,4 +1,6 @@
-/* Theme colors */
+/* ---------------------------------------------------------------------------
+   1. Theme colors and shared values
+   --------------------------------------------------------------------------- */
 :root {
   --bg: #ffffff;
   --text: #1f2933;
@@ -9,6 +11,9 @@
   --border: #cbd5e1;
   --error: #b91c1c;
   --success: #15803d;
+  --shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  --radius: 8px;
+  --page-width: 960px;
 }
 
 /* Dark theme overrides */
@@ -22,8 +27,12 @@
   --border: #334155;
   --error: #f87171;
   --success: #4ade80;
+  --shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
 }
 
+/* ---------------------------------------------------------------------------
+   2. Base rules
+   --------------------------------------------------------------------------- */
 * {
   box-sizing: border-box;
 }
@@ -39,7 +48,8 @@ html {
 
 body {
   margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
+  /* The font each operating system already has, so no font file is downloaded */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   line-height: 1.6;
   background: var(--bg);
   color: var(--text);
@@ -47,6 +57,28 @@ body {
 
 a {
   color: var(--accent);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.6rem;
+}
+
+/* Short accent line under each section title */
+h2::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: 0.4rem;
+  background: var(--accent);
+  border-radius: 2px;
 }
 
 /* Smooth color change when the theme switches */
@@ -69,7 +101,61 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* Header / navigation */
+/* Text for screen readers only: it takes no space and cannot be seen */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+   3. Buttons
+   --------------------------------------------------------------------------- */
+/* .button gives a link the same look as a real button */
+button,
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid var(--accent);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button:hover,
+.button:hover {
+  opacity: 0.9;
+}
+
+.button-outline,
+.filter-btn {
+  background: transparent;
+  color: var(--accent);
+}
+
+.filter-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* A button that looks like a link, for small secondary actions */
+.link-btn {
+  background: none;
+  color: var(--accent);
+  border: none;
+  padding: 0 0.25rem;
+  text-decoration: underline;
+}
+
+/* ---------------------------------------------------------------------------
+   4. Header and navigation
+   --------------------------------------------------------------------------- */
 .site-header {
   position: sticky;
   top: 0;
@@ -79,7 +165,7 @@ textarea:focus-visible {
 }
 
 .nav {
-  max-width: 900px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0.75rem 1rem;
   display: flex;
@@ -113,23 +199,11 @@ textarea:focus-visible {
   color: var(--accent);
 }
 
-button {
-  background: var(--accent);
-  color: var(--on-accent);
-  border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
-  font-size: 1rem;
-  cursor: pointer;
-}
-
-button:hover {
-  opacity: 0.9;
-}
-
-/* Sections */
+/* ---------------------------------------------------------------------------
+   5. Sections
+   --------------------------------------------------------------------------- */
 main {
-  max-width: 900px;
+  max-width: var(--page-width);
   margin: 0 auto;
   padding: 0 1rem;
 }
@@ -152,12 +226,36 @@ main {
   transform: translateY(0);
 }
 
+/* ---------------------------------------------------------------------------
+   6. Introduction (hero) and visitor name
+   --------------------------------------------------------------------------- */
+.hero {
+  padding-top: 4rem;
+}
+
+.hero h1 {
+  margin: 0 0 0.5rem;
+  /* Grows with the screen width, but never smaller than 2rem or larger than 3.25rem */
+  font-size: clamp(2rem, 6vw, 3.25rem);
+}
+
 .tagline {
-  font-size: 1.2rem;
+  margin-top: 0;
+  font-size: 1.25rem;
   color: var(--accent);
 }
 
-/* Visitor name form and welcome line */
+.hero-text {
+  max-width: 60ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+}
+
 .inline-row {
   display: flex;
   flex-wrap: wrap;
@@ -179,20 +277,19 @@ main {
   font-weight: bold;
 }
 
-/* A button that looks like a link, for small secondary actions */
-.link-btn {
-  background: none;
-  color: var(--accent);
-  padding: 0 0.25rem;
+.visitor-welcome .link-btn {
   font-weight: normal;
-  text-decoration: underline;
 }
 
+/* ---------------------------------------------------------------------------
+   7. Skills
+   --------------------------------------------------------------------------- */
 .skills {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   list-style: none;
+  margin: 0;
   padding: 0;
 }
 
@@ -203,44 +300,9 @@ main {
   border-radius: 999px;
 }
 
-/* Projects grid: 1 column on mobile, 2 on larger screens */
-.projects {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-}
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 1rem;
-  animation: fade-in 0.3s ease;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
-}
-
-.card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
-}
-
-.card img {
-  width: 100%;
-  height: auto;
-  border-radius: 6px;
-}
-
-.tag {
-  display: inline-block;
-  margin-top: 0.75rem;
-  padding: 0.1rem 0.6rem;
-  font-size: 0.8rem;
-  color: var(--muted);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-}
-
-/* Project search and filter buttons */
+/* ---------------------------------------------------------------------------
+   8. Projects
+   --------------------------------------------------------------------------- */
 .project-controls {
   display: flex;
   flex-direction: column;
@@ -256,17 +318,6 @@ main {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-}
-
-.filter-btn {
-  background: transparent;
-  color: var(--accent);
-  border: 1px solid var(--accent);
-}
-
-.filter-btn[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--on-accent);
 }
 
 .selects {
@@ -292,9 +343,77 @@ main {
   color: var(--muted);
 }
 
-.card time {
+/* Grid: 1 column on phones, 2 on larger screens */
+.projects {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+/* A column, so the footer of every card sits at the bottom even when the texts differ in length */
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  animation: fade-in 0.3s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-bottom: 1px solid var(--border);
+}
+
+.card-text {
+  flex: 1;
+  padding: 1rem 1rem 0;
+}
+
+.card-text h3 {
+  margin: 0.6rem 0 0.25rem;
+}
+
+.card-text p {
+  margin: 0 0 0.5rem;
+}
+
+.tags {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.tag {
+  padding: 0.1rem 0.6rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+
+.card-tech,
+.card-footer time {
   font-size: 0.85rem;
   color: var(--muted);
+}
+
+.card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0.5rem 1rem 1rem;
 }
 
 .empty {
@@ -315,7 +434,9 @@ main {
   }
 }
 
-/* GitHub repositories */
+/* ---------------------------------------------------------------------------
+   9. GitHub repositories
+   --------------------------------------------------------------------------- */
 .repos {
   display: grid;
   grid-template-columns: 1fr;
@@ -327,7 +448,7 @@ main {
 .repo {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: var(--radius);
   padding: 1rem;
 }
 
@@ -368,7 +489,9 @@ main {
   }
 }
 
-/* Contact form */
+/* ---------------------------------------------------------------------------
+   10. Forms
+   --------------------------------------------------------------------------- */
 form {
   display: flex;
   flex-direction: column;
@@ -390,6 +513,11 @@ textarea {
 form button {
   align-self: flex-start;
   margin-top: 0.5rem;
+}
+
+.form-note {
+  max-width: 500px;
+  color: var(--muted);
 }
 
 #form-status {
@@ -435,6 +563,9 @@ textarea[aria-invalid="true"] {
   }
 }
 
+/* ---------------------------------------------------------------------------
+   11. Footer
+   --------------------------------------------------------------------------- */
 .site-footer {
   text-align: center;
   padding: 1.5rem 1rem;
@@ -451,7 +582,9 @@ textarea[aria-invalid="true"] {
   font-variant-numeric: tabular-nums;
 }
 
-/* Tablet and up */
+/* ---------------------------------------------------------------------------
+   12. Larger screens
+   --------------------------------------------------------------------------- */
 @media (min-width: 600px) {
   .projects,
   .repos {
@@ -464,6 +597,9 @@ textarea[aria-invalid="true"] {
   }
 }
 
+/* ---------------------------------------------------------------------------
+   13. Reduced motion
+   --------------------------------------------------------------------------- */
 /* Respect the "reduce motion" setting of the operating system */
 @media (prefers-reduced-motion: reduce) {
   html {
