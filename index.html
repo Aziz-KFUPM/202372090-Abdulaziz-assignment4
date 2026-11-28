@@ -12,12 +12,32 @@
   <!-- Open the connection to GitHub early, so the repository list arrives sooner -->
   <link rel="preconnect" href="https://api.github.com" crossorigin>
   <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // Runs before the page is drawn, so a visitor never sees a flash of the
+    // wrong colors. It reads the same saved state as js/script.js.
+    (function () {
+      var theme = null;
+      try {
+        theme = (JSON.parse(localStorage.getItem("portfolio-state-v1")) || {}).theme;
+      } catch (error) {
+        // Storage is blocked or holds invalid text: fall through to the system setting
+      }
+      if (theme !== "dark" && theme !== "light") {
+        theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="site-header">
-    <nav class="nav">
+    <nav class="nav" aria-label="Main">
       <a href="#about" class="logo">Abdulaziz</a>
-      <ul class="nav-links">
+      <!-- Shown on phones only. The list right after it opens when aria-expanded is "true" -->
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul id="nav-links" class="nav-links">
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
@@ -28,7 +48,7 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
     <section id="about" class="section hero">
       <h1 id="greeting">Hello, I'm Abdulaziz</h1>
       <p class="tagline">Software engineering student building things for the web.</p>

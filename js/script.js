@@ -570,6 +570,86 @@ if ("IntersectionObserver" in window) {
 }
 
 // ---------------------------------------------------------------------------
+// 9. Navigation: phone menu and the highlighted current section
+// ---------------------------------------------------------------------------
+const menuToggle = document.getElementById("menu-toggle");
+const navLinks = document.getElementById("nav-links");
+const navAnchors = Array.from(navLinks.querySelectorAll("a"));
+
+// The button's aria-expanded attribute is the only place that says whether the
+// menu is open. The stylesheet shows the links when it is "true".
+function isMenuOpen() {
+  return menuToggle.getAttribute("aria-expanded") === "true";
+}
+
+function setMenuOpen(open) {
+  menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+}
+
+menuToggle.addEventListener("click", function () {
+  setMenuOpen(!isMenuOpen());
+});
+
+// Choosing a link closes the menu, so it doesn't cover the section the visitor asked for
+navLinks.addEventListener("click", function (event) {
+  if (event.target.closest("a")) {
+    setMenuOpen(false);
+  }
+});
+
+// Escape closes the menu and puts the focus back on its button
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape" && isMenuOpen()) {
+    setMenuOpen(false);
+    menuToggle.focus();
+  }
+});
+
+// Mark the nav link that points to the given section, and unmark the others
+function markCurrentSection(id) {
+  navAnchors.forEach(function (anchor) {
+    if (anchor.getAttribute("href") === "#" + id) {
+      anchor.setAttribute("aria-current", "true");
+    } else {
+      anchor.removeAttribute("aria-current");
+    }
+  });
+}
+
+const sections = Array.from(document.querySelectorAll(".section"));
+const CURRENT_LINE = 120; // pixels from the top of the screen, just below the sticky header
+let scrollUpdateWaiting = false; // true while an update is already planned for the next frame
+
+// The current section is the last one whose top edge has passed the line
+function updateCurrentSection() {
+  let current = sections[0];
+  sections.forEach(function (section) {
+    if (section.getBoundingClientRect().top <= CURRENT_LINE) {
+      current = section;
+    }
+  });
+  // On a tall screen the last section can never reach the line, so the bottom
+  // of the page always counts as the last section
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  if (atBottom) {
+    current = sections[sections.length - 1];
+  }
+  markCurrentSection(current.id);
+}
+
+// Scroll events fire many times per second. This runs the update at most once
+// per drawn frame, and "passive" tells the browser the listener never blocks scrolling.
+window.addEventListener("scroll", function () {
+  if (!scrollUpdateWaiting) {
+    scrollUpdateWaiting = true;
+    requestAnimationFrame(function () {
+      updateCurrentSection();
+      scrollUpdateWaiting = false;
+    });
+  }
+}, { passive: true });
+
+// ---------------------------------------------------------------------------
 // Start: read what was saved on the last visit, then draw the page once
 // ---------------------------------------------------------------------------
 loadSavedState();
@@ -577,4 +657,5 @@ checkSavedChoices();
 render();
 updateMessageCount();
 renderTimer();
+updateCurrentSection();
 loadRepos();

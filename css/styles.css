@@ -134,7 +134,8 @@ button:hover,
 }
 
 .button-outline,
-.filter-btn {
+.filter-btn,
+.menu-toggle {
   background: transparent;
   color: var(--accent);
 }
@@ -181,22 +182,57 @@ button:hover,
   text-decoration: none;
 }
 
+/* Phones: the links are hidden until the Menu button is pressed, then they
+   open as a full-width column under the first row of the header */
+.menu-toggle {
+  margin-left: auto;
+}
+
 .nav-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
+  display: none;
+  order: 3;
+  flex-basis: 100%;
+  flex-direction: column;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+.menu-toggle[aria-expanded="true"] + .nav-links {
+  display: flex;
+}
+
 .nav-links a {
+  display: block;
+  padding: 0.6rem 0;
   text-decoration: none;
   color: var(--text);
 }
 
 .nav-links a:hover {
   color: var(--accent);
+}
+
+/* The link of the section that is on screen right now (set by JS) */
+.nav-links a[aria-current] {
+  color: var(--accent);
+  font-weight: bold;
+}
+
+/* Hidden above the page until a keyboard user tabs to it */
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 20;
+  padding: 0.5rem 1rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  border-radius: 6px;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
 }
 
 /* ---------------------------------------------------------------------------
@@ -208,10 +244,16 @@ main {
   padding: 0 1rem;
 }
 
+/* main only receives focus from the skip link, so it needs no outline */
+main:focus {
+  outline: none;
+}
+
 .section {
   padding: 3rem 0;
-  /* Nav links stop the heading below the sticky header (it wraps to 3-4 rows on phones) */
-  scroll-margin-top: 7rem;
+  /* Nav links stop with the heading below the sticky header, not under it.
+     The space also covers the 20px a section moves while it fades in. */
+  scroll-margin-top: 3rem;
 }
 
 /* Scroll fade-in: JS adds .reveal, then .visible when the section enters the screen */
@@ -591,9 +633,22 @@ textarea[aria-invalid="true"] {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* The header fits on one row here, so no extra space is needed */
-  .section {
-    scroll-margin-top: 0;
+  /* The links fit in the header row here, so the Menu button is not needed */
+  .menu-toggle {
+    display: none;
+  }
+
+  .nav-links,
+  .menu-toggle[aria-expanded="true"] + .nav-links {
+    display: flex;
+    order: 0;
+    flex-basis: auto;
+    flex-direction: row;
+    gap: 1.25rem;
+  }
+
+  .nav-links a {
+    padding: 0;
   }
 }
 
