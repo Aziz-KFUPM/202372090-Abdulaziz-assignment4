@@ -250,6 +250,16 @@ kbd {
   border-radius: 4px;
 }
 
+/* Thin bar under the header while the visitor has no connection */
+.offline-banner {
+  margin: 0;
+  padding: 0.4rem 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+}
+
 /* Hidden above the page until a keyboard user tabs to it */
 .skip-link {
   position: absolute;
@@ -403,12 +413,17 @@ main:focus {
   display: block;
 }
 
-.level-message {
+.level-message,
+.noscript-note {
   margin: 0;
   padding: 0.6rem 0.9rem;
   background: var(--card);
   border-left: 4px solid var(--accent);
   border-radius: 6px;
+}
+
+.noscript-note {
+  margin-top: 1rem;
 }
 
 .projects-summary {

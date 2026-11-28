@@ -28,6 +28,13 @@
       document.documentElement.setAttribute("data-theme", theme);
     })();
   </script>
+  <!-- Without JavaScript the Menu button cannot open the links, so show them all the time -->
+  <noscript>
+    <style>
+      .nav-links { display: flex; }
+      .menu-toggle { display: none; }
+    </style>
+  </noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -54,9 +61,19 @@
         <button id="theme-toggle" type="button" aria-label="Toggle dark/light theme">Dark</button>
       </div>
     </nav>
+    <p id="offline-banner" class="offline-banner" role="status" hidden>
+      You are offline. The page still works, and the GitHub list will reload by itself when the connection is back.
+    </p>
   </header>
 
   <main id="main" tabindex="-1">
+    <noscript>
+      <p class="noscript-note">
+        JavaScript is turned off, so the theme button, the project filters,
+        the GitHub list and the form checks are not available. Everything
+        else on the page can still be read.
+      </p>
+    </noscript>
     <section id="about" class="section hero">
       <h1 id="greeting">Hello, I'm Abdulaziz</h1>
       <p class="tagline">Software engineering student building things for the web.</p>

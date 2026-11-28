@@ -860,6 +860,26 @@ document.addEventListener("keydown", function (event) {
 });
 
 // ---------------------------------------------------------------------------
+// 11. Connection status
+// ---------------------------------------------------------------------------
+const offlineBanner = document.getElementById("offline-banner");
+
+function renderConnection() {
+  offlineBanner.hidden = navigator.onLine;
+}
+
+window.addEventListener("offline", renderConnection);
+
+window.addEventListener("online", function () {
+  renderConnection();
+  // A visible "Try again" button means the last request failed. Now that the
+  // connection is back, try again for the visitor instead of waiting for a click.
+  if (!reposRetry.hidden) {
+    loadRepos();
+  }
+});
+
+// ---------------------------------------------------------------------------
 // Start: read what was saved on the last visit, then draw the page once
 // ---------------------------------------------------------------------------
 loadSavedState();
@@ -868,4 +888,5 @@ render();
 updateMessageCount();
 renderTimer();
 updateCurrentSection();
+renderConnection();
 loadRepos();
