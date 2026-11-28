@@ -269,10 +269,12 @@ searchInput.addEventListener("input", debounce(function () {
   setState({ query: searchInput.value });
 }, 200));
 
-resetButton.addEventListener("click", function () {
+function resetProjectFilters() {
   searchInput.value = "";
   setState({ category: "all", level: "all", query: "" });
-});
+}
+
+resetButton.addEventListener("click", resetProjectFilters);
 
 // ---------------------------------------------------------------------------
 // 5. Latest GitHub repositories (public API)
@@ -284,6 +286,7 @@ const REPOS_URL = "https://api.github.com/users/Aziz-KFUPM/repos?sort=updated&pe
 const REPOS_CACHE_KEY = "repos-cache-v1";
 const REPOS_CACHE_MINUTES = 10;
 const REPOS_TIMEOUT_MS = 8000;
+let loadedRepos = []; // the repositories on screen; the command palette offers them too
 
 function showReposMessage(text, type) {
   reposStatus.textContent = text;
@@ -370,6 +373,7 @@ async function fetchRepos() {
 }
 
 function showRepos(repos) {
+  loadedRepos = repos;
   if (repos.length === 0) {
     showReposMessage("No public repositories yet. Check back soon!", "");
     return;
@@ -648,6 +652,212 @@ window.addEventListener("scroll", function () {
     });
   }
 }, { passive: true });
+
+// ---------------------------------------------------------------------------
+// 10. Command palette: one search box that can do everything the page offers
+// ---------------------------------------------------------------------------
+const palette = document.getElementById("palette");
+const paletteOpenButton = document.getElementById("palette-open");
+const paletteInput = document.getElementById("palette-input");
+const paletteList = document.getElementById("palette-list");
+const paletteEmpty = document.getElementById("palette-empty");
+
+// <dialog> works in every current browser. An old one keeps the page, just without the palette.
+const paletteSupported = typeof palette.showModal === "function";
+
+let paletteCommands = []; // the commands that match the typed text, in the order shown
+let paletteIndex = 0; // which of them is highlighted
+
+function goToSection(id) {
+  document.getElementById(id).scrollIntoView();
+}
+
+// Apply a project filter or sort, then show the result
+function showProjects(changes) {
+  setState(changes);
+  goToSection("projects");
+}
+
+// The list is built again every time the palette is drawn, so it always
+// matches the page: the theme command names the other theme, and the
+// repositories appear as soon as they are loaded.
+// Each command has a group, a label, extra search words and a function to run.
+function buildCommands() {
+  const commands = [];
+  function add(group, label, keywords, run) {
+    commands.push({ group: group, label: label, keywords: keywords, run: run });
+  }
+
+  navAnchors.forEach(function (anchor) {
+    add("Go to", anchor.textContent, "section jump scroll", function () {
+      goToSection(anchor.getAttribute("href").slice(1));
+    });
+  });
+
+  const otherTheme = currentTheme() === "dark" ? "light" : "dark";
+  add("Theme", "Switch to " + otherTheme + " theme", "color mode appearance", function () {
+    setState({ theme: otherTheme });
+  });
+
+  // The project commands are read from the page's own controls, so a new
+  // category, level or sort option shows up here without changing this code
+  filterButtons.forEach(function (button) {
+    if (button.dataset.filter !== "all") {
+      add("Projects", "Show " + button.textContent + " projects", "filter category", function () {
+        showProjects({ category: button.dataset.filter });
+      });
+    }
+  });
+  Array.from(levelSelect.options).forEach(function (option) {
+    if (option.value !== "all") {
+      add("Projects", "Show " + option.textContent + " projects", "filter level", function () {
+        showProjects({ level: option.value });
+      });
+    }
+  });
+  Array.from(sortSelect.options).forEach(function (option) {
+    add("Projects", "Sort: " + option.textContent, "order", function () {
+      showProjects({ sort: option.value });
+    });
+  });
+  add("Projects", "Show all projects", "reset clear filters", function () {
+    resetProjectFilters();
+    goToSection("projects");
+  });
+
+  loadedRepos.forEach(function (repo) {
+    add("Repository", repo.name, "github open code " + (repo.language || ""), function () {
+      window.open(repo.html_url, "_blank", "noopener");
+    });
+  });
+
+  return commands;
+}
+
+// A command matches when every typed word appears somewhere in its text.
+// "dark th" finds "Switch to dark theme"; an empty search matches everything.
+function matchesQuery(command, query) {
+  const text = (command.group + " " + command.label + " " + command.keywords).toLowerCase();
+  return query.toLowerCase().split(/\s+/).every(function (word) {
+    return text.includes(word);
+  });
+}
+
+function renderPalette() {
+  const query = paletteInput.value.trim();
+  paletteCommands = buildCommands().filter(function (command) {
+    return matchesQuery(command, query);
+  });
+
+  paletteList.textContent = "";
+  const fragment = document.createDocumentFragment();
+  paletteCommands.forEach(function (command, index) {
+    const item = document.createElement("li");
+    item.id = "palette-option-" + index;
+    item.className = "palette-option";
+    item.dataset.index = index;
+    item.setAttribute("role", "option");
+    item.setAttribute("aria-selected", index === paletteIndex ? "true" : "false");
+
+    const group = document.createElement("span");
+    group.className = "palette-group";
+    group.textContent = command.group;
+
+    // textContent and append() insert plain text, so a repository name can never run as HTML
+    item.append(group, command.label);
+    fragment.appendChild(item);
+  });
+  paletteList.appendChild(fragment);
+  paletteEmpty.hidden = paletteCommands.length > 0;
+
+  // Focus stays in the input. aria-activedescendant tells screen readers which
+  // command is highlighted, and the list scrolls to keep it in view.
+  if (paletteCommands.length > 0) {
+    const selected = document.getElementById("palette-option-" + paletteIndex);
+    paletteInput.setAttribute("aria-activedescendant", selected.id);
+    selected.scrollIntoView({ block: "nearest" });
+  } else {
+    paletteInput.removeAttribute("aria-activedescendant");
+  }
+}
+
+function openPalette() {
+  if (!paletteSupported || palette.open) {
+    return;
+  }
+  setMenuOpen(false);
+  paletteInput.value = "";
+  paletteIndex = 0;
+  palette.showModal(); // opens above the page, focuses the input, and closes on Escape
+  renderPalette();
+}
+
+// Close first, then run: the command acts on the page, not on the palette
+function runPaletteCommand(index) {
+  const command = paletteCommands[index];
+  if (!command) {
+    return;
+  }
+  palette.close();
+  command.run();
+}
+
+paletteOpenButton.hidden = !paletteSupported;
+paletteOpenButton.addEventListener("click", openPalette);
+
+// Show the shortcut the way the visitor's keyboard names it
+if (/Mac|iPhone|iPad/.test(navigator.platform)) {
+  document.getElementById("palette-key").textContent = "⌘ K";
+}
+
+paletteInput.addEventListener("input", function () {
+  paletteIndex = 0;
+  renderPalette();
+});
+
+paletteInput.addEventListener("keydown", function (event) {
+  const count = paletteCommands.length;
+  if (event.key === "Enter") {
+    event.preventDefault();
+    runPaletteCommand(paletteIndex);
+  } else if (count > 0 && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
+    event.preventDefault();
+    // The remainder (%) wraps around: down from the last command goes to the first
+    const step = event.key === "ArrowDown" ? 1 : -1;
+    paletteIndex = (paletteIndex + step + count) % count;
+    renderPalette();
+  }
+});
+
+paletteList.addEventListener("click", function (event) {
+  const option = event.target.closest(".palette-option");
+  if (option) {
+    runPaletteCommand(Number(option.dataset.index));
+  }
+});
+
+// The dialog has no padding, so a click whose target is the dialog itself landed on the dimmed backdrop
+palette.addEventListener("click", function (event) {
+  if (event.target === palette) {
+    palette.close();
+  }
+});
+
+// A closed dialog can leave its input as the focused element. Without this,
+// the "/" shortcut below would think the visitor is still typing in a field.
+palette.addEventListener("close", function () {
+  paletteInput.blur();
+});
+
+// Ctrl+K (Cmd+K on a Mac) anywhere, or "/" when the visitor is not typing in a field
+document.addEventListener("keydown", function (event) {
+  const isShortcut = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k";
+  const isSlash = event.key === "/" && !event.target.matches("input, textarea, select");
+  if (isShortcut || isSlash) {
+    event.preventDefault();
+    openPalette();
+  }
+});
 
 // ---------------------------------------------------------------------------
 // Start: read what was saved on the last visit, then draw the page once

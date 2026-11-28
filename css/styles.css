@@ -135,7 +135,8 @@ button:hover,
 
 .button-outline,
 .filter-btn,
-.menu-toggle {
+.menu-toggle,
+.palette-open {
   background: transparent;
   color: var(--accent);
 }
@@ -217,6 +218,36 @@ button:hover,
 .nav-links a[aria-current] {
   color: var(--accent);
   font-weight: bold;
+}
+
+.nav-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Slightly smaller buttons, so the logo and three buttons fit on one row of a 320px phone */
+.nav button {
+  padding: 0.4rem 0.7rem;
+}
+
+/* Search button: only the magnifier icon on phones, icon + word + shortcut on larger screens */
+.palette-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.palette-open-text,
+.palette-open kbd {
+  display: none;
+}
+
+kbd {
+  padding: 0 0.35rem;
+  font: inherit;
+  font-size: 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 4px;
 }
 
 /* Hidden above the page until a keyboard user tabs to it */
@@ -625,15 +656,102 @@ textarea[aria-invalid="true"] {
 }
 
 /* ---------------------------------------------------------------------------
-   12. Larger screens
+   12. Command palette
+   --------------------------------------------------------------------------- */
+.palette {
+  width: min(36rem, calc(100% - 2rem));
+  margin: 12vh auto auto;
+  padding: 0;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* The dimmed page behind the open palette */
+.palette::backdrop {
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.palette-input {
+  display: block;
+  width: 100%;
+  padding: 0.9rem 1rem;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid var(--border);
+  border-radius: 0;
+}
+
+/* The input is the only field in the palette, so a colored line replaces the outline */
+.palette-input:focus-visible {
+  outline: none;
+  border-bottom-color: var(--accent);
+}
+
+.palette-list {
+  max-height: 50vh;
+  margin: 0;
+  padding: 0.5rem;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.palette-option {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.palette-option:hover {
+  background: var(--card);
+}
+
+/* The command that Enter will run */
+.palette-option[aria-selected="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Fixed width, so the command names line up in a column */
+.palette-group {
+  flex: 0 0 5.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.palette-option[aria-selected="true"] .palette-group {
+  color: inherit;
+}
+
+.palette-empty,
+.palette-hint {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.palette-hint {
+  border-top: 1px solid var(--border);
+}
+
+/* ---------------------------------------------------------------------------
+   13. Larger screens
    --------------------------------------------------------------------------- */
 @media (min-width: 600px) {
   .projects,
   .repos {
     grid-template-columns: repeat(2, 1fr);
   }
+}
 
-  /* The links fit in the header row here, so the Menu button is not needed */
+/* The links fit in the header row from this width, so the Menu button is not needed */
+@media (min-width: 720px) {
   .menu-toggle {
     display: none;
   }
@@ -650,10 +768,15 @@ textarea[aria-invalid="true"] {
   .nav-links a {
     padding: 0;
   }
+
+  .palette-open-text,
+  .palette-open kbd {
+    display: inline;
+  }
 }
 
 /* ---------------------------------------------------------------------------
-   13. Reduced motion
+   14. Reduced motion
    --------------------------------------------------------------------------- */
 /* Respect the "reduce motion" setting of the operating system */
 @media (prefers-reduced-motion: reduce) {

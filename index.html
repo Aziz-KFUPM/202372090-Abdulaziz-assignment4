@@ -44,7 +44,15 @@
         <li><a href="#repos">GitHub</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <button id="theme-toggle" type="button" aria-label="Toggle dark/light theme">Dark</button>
+      <div class="nav-actions">
+        <!-- Hidden until js/script.js confirms the browser supports <dialog> -->
+        <button id="palette-open" class="palette-open" type="button" aria-label="Search commands" hidden>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
+          <span class="palette-open-text">Search</span>
+          <kbd id="palette-key">Ctrl K</kbd>
+        </button>
+        <button id="theme-toggle" type="button" aria-label="Toggle dark/light theme">Dark</button>
+      </div>
     </nav>
   </header>
 
@@ -231,6 +239,16 @@
     </p>
     <p id="visit-timer"></p>
   </footer>
+
+  <!-- Command palette: opened with the Search button, Ctrl+K (Cmd+K on a Mac) or "/" -->
+  <dialog id="palette" class="palette" aria-label="Command palette">
+    <input type="text" id="palette-input" class="palette-input" placeholder="Type a command or search..."
+           autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true"
+           aria-controls="palette-list" aria-autocomplete="list" aria-label="Search commands">
+    <ul id="palette-list" class="palette-list" role="listbox" aria-label="Commands"></ul>
+    <p id="palette-empty" class="palette-empty" hidden>No matching command.</p>
+    <p class="palette-hint">Up and Down to move · Enter to run · Esc to close</p>
+  </dialog>
 
   <script src="js/script.js" defer></script>
 </body>
