@@ -259,6 +259,7 @@ Every feature used is supported by current Chrome, Edge, Firefox and Safari. The
 | Chrome, desktop (1280 px) | Automated checks and screenshots |
 | Chrome, phone and tablet sizes (320, 375, 719, 720 px) | Automated checks: header on one row, no sideways scrolling, menu behavior |
 | JavaScript turned off | Automated check |
+| The deployed site on GitHub Pages | Automated check with the real GitHub API, desktop and phone size |
 | Safari, Firefox, a real phone | Not yet tested |
 
 ## 7. Testing
@@ -280,7 +281,9 @@ The checks run in headless Chrome through Puppeteer. The GitHub API is replaced 
 | Command palette | Opens with **Ctrl+K**, **/** and the button; **/** ignored while typing in a field; full command list including loaded repositories; highlight and wrap-around; multi-word search; **Enter** and click run a command; no match; **Esc** and backdrop close; focus returns to the button; repository opens in a new tab |
 | Robustness | Storage blocked, invalid and outdated saved values, JavaScript turned off, no console errors, no missing files, no duplicate ids, no broken in-page links, no unlabelled fields |
 
-**Checked by hand against the real services:** the GitHub API request returned status 200 with my public repositories, and each of the five external links on the page returned status 200.
+**On the live site: 20 of 20 checks pass.** A second script opens the deployed GitHub Pages address with the real GitHub API, on a desktop-sized and a phone-sized screen. It checks that the page and its files load over HTTPS with no failed requests and no console errors, that the real repositories and their descriptions are listed, that the palette offers them and runs a command, that the theme and filter survive a reload, and that the phone menu opens.
+
+**Checked one by one against the real services:** the GitHub API request returned status 200 with my public repositories, and each of the five external links on the page returned status 200.
 
 **Not tested:** Safari and Firefox, a real phone, and Lighthouse.
 

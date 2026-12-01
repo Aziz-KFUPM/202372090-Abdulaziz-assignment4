@@ -15,6 +15,7 @@ Claude Code was the only AI tool I used. I used it to:
 - look at my public GitHub repositories, so the project cards describe real work, and set the description of each repository with the text I gave it
 - generate the Assignment 4 features, one commit per feature
 - write and run browser tests for the features, and fix the problems the tests found
+- merge the work into `main`, turn on GitHub Pages and check the live site
 - explain every part of the code to me
 - draft the README, the technical documentation and the structure of this report
 
@@ -24,7 +25,7 @@ The starting code from Assignment 3 was also AI-assisted. That use is declared i
 
 | ID | Tool (model) | Date | Purpose | Files affected | What you changed and how you verified it |
 |----|--------------|------|---------|----------------|------------------------------------------|
-| C01 | Claude Code (Claude Fable 5.2) | 2026-11-28 to 2026-12-01 | Copy Assignment 3, implement all Assignment 4 features, test them, explain them, draft the documentation, set my GitHub repository descriptions | `index.html`, `css/styles.css`, `js/script.js`, `assets/images/*.svg`, `README.md`, `docs/*` | I looked over the code and it looks good, so nothing needs changing. I tested it by hand and it looks good. |
+| C01 | Claude Code (Claude Fable 5.2) | 2026-11-28 to 2026-12-01 | Copy Assignment 3, implement all Assignment 4 features, test them, explain them, draft the documentation, set my GitHub repository descriptions, deploy to GitHub Pages | `index.html`, `css/styles.css`, `js/script.js`, `assets/images/*.svg`, `README.md`, `docs/*` | I looked over the code and it looks good, so nothing needs changing. I tested it by hand and it looks good. |
 | A01 | Claude Code (Claude Fable 5.2) | 2026-11-28 | The AI-generated code and docs before my edits (`artifacts/A01-ai-generated.patch`): every commit on branch `feature/final-portfolio` after `100909f` (the copy of Assignment 3) | Same as C01 | I looked over the code and it looks good, so nothing needs changing. I tested it by hand and it looks good. |
 | A02 | Claude Code (Claude Fable 5.2) | 2026-11-28 | Browser test scripts (Puppeteer), a measuring script and screenshots (`artifacts/A02-tests/`) | None (kept outside the repository) | The AI ran them: 102 of 102 checks passed. I tested the site by hand and it looks good. |
 
@@ -49,11 +50,12 @@ The full list is in `technical-documentation.md`, section 7.
 
 **By the AI, against the real services:** the GitHub API request and the five external links on the page each returned status 200. The contrast of every text and background color pair was calculated (lowest: 4.72 to 1).
 
+**By the AI, on the live site:** 20 checks on the deployed GitHub Pages address with the real GitHub API, on a desktop-sized and a phone-sized screen, all passing: the page and its files load over HTTPS with no failed requests and no console errors, my real repositories and their descriptions are listed, the command palette offers them and runs a command, the theme and filter survive a reload, and the phone menu opens.
+
 **Not verified by the AI:**
 
 - Safari, Firefox and a real phone
 - Lighthouse (the AI tried to run it and was not permitted to download it)
-- the live GitHub Pages site
 
 **Problems the AI found in its own code while testing, and fixed before committing:**
 
@@ -105,7 +107,7 @@ Topics this assignment covered:
 The AI Evidence ZIP `202372090-Abdulaziz-assignment4-ai-evidence.zip` is submitted on Blackboard and not committed here. It contains:
 
 - `conversations/`: the complete, unedited Claude Code transcript of C01 (`.jsonl`), and a readable `.md` copy of it
-- `artifacts/`: A01 (AI-generated code before my edits) and A02 (test scripts and screenshots)
+- `artifacts/`: A01 (AI-generated code before my edits) and A02 (test scripts, including the live-site check, and screenshots)
 
 ## 8. AI use in the presentation
 

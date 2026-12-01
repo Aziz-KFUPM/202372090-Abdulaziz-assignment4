@@ -93,7 +93,7 @@ Try typing `dark`, `adv`, `sort name` or `contact` in the palette.
 ## Quality checks
 
 - **Automated browser checks:** 102 checks in headless Chrome cover every feature, every API failure, blocked storage, JavaScript turned off, and screen widths from 320 px to 1280 px. All pass.
-- **Live checks:** the real GitHub API request and every external link on the page were requested and answered with status 200.
+- **Live site:** 20 checks on the deployed site with the real GitHub API, at desktop and phone size. All pass. Every external link on the page answers with status 200.
 - **Size:** the whole site is about 63 KB before compression (about 18 KB compressed for the HTML, CSS and JavaScript together) and loads no fonts or libraries.
 - **Colors:** every text and background pair in both themes has a contrast of at least 4.5 to 1.
 - **By hand:** I went through the site myself and it works as expected.
