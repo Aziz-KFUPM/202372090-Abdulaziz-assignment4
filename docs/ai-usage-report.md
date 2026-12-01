@@ -111,7 +111,7 @@ The AI Evidence ZIP `202372090-Abdulaziz-assignment4-ai-evidence.zip` is submitt
 
 ## 8. AI use in the presentation
 
-**[Abdulaziz to write when the slides and video are done: which AI tools were used for the slides, the script, the voice-over and the video editing, or "none". Add a row to the usage log for each.]**
+I used Claude Code to generate the slides as it has context over my project and i preesnted them myself with live demo in github pages.
 
 ## 9. Declaration
 
