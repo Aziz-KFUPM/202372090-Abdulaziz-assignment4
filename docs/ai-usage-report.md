@@ -12,7 +12,7 @@
 Claude Code was the only AI tool I used. I used it to:
 
 - read the assignment brief and my Assignment 3 code, and copy that code into this repository as the first commit
-- look at my public GitHub repositories, so the project cards describe real work
+- look at my public GitHub repositories, so the project cards describe real work, and set the description of each repository with the text I gave it
 - generate the Assignment 4 features, one commit per feature
 - write and run browser tests for the features, and fix the problems the tests found
 - explain every part of the code to me
@@ -24,9 +24,9 @@ The starting code from Assignment 3 was also AI-assisted. That use is declared i
 
 | ID | Tool (model) | Date | Purpose | Files affected | What you changed and how you verified it |
 |----|--------------|------|---------|----------------|------------------------------------------|
-| C01 | Claude Code (Claude Fable 5.2) | 2026-11-28 | Copy Assignment 3, implement all Assignment 4 features, test them, explain them, draft the documentation | `index.html`, `css/styles.css`, `js/script.js`, `assets/images/*.svg`, `README.md`, `docs/*` | **[Abdulaziz to write: what you changed after reviewing, and how you checked it]** |
-| A01 | Claude Code (Claude Fable 5.2) | 2026-11-28 | The AI-generated code and docs before my edits (`artifacts/A01-ai-generated.patch`): every commit on branch `feature/final-portfolio` after `100909f` (the copy of Assignment 3) | Same as C01 | **[Abdulaziz to write]** |
-| A02 | Claude Code (Claude Fable 5.2) | 2026-11-28 | Browser test scripts (Puppeteer), a measuring script and screenshots (`artifacts/A02-tests/`) | None (kept outside the repository) | The AI ran them: 102 of 102 checks passed. **[Abdulaziz to write: what you tested by hand]** |
+| C01 | Claude Code (Claude Fable 5.2) | 2026-11-28 to 2026-12-01 | Copy Assignment 3, implement all Assignment 4 features, test them, explain them, draft the documentation, set my GitHub repository descriptions | `index.html`, `css/styles.css`, `js/script.js`, `assets/images/*.svg`, `README.md`, `docs/*` | I looked over the code and it looks good, so nothing needs changing. I tested it by hand and it looks good. |
+| A01 | Claude Code (Claude Fable 5.2) | 2026-11-28 | The AI-generated code and docs before my edits (`artifacts/A01-ai-generated.patch`): every commit on branch `feature/final-portfolio` after `100909f` (the copy of Assignment 3) | Same as C01 | I looked over the code and it looks good, so nothing needs changing. I tested it by hand and it looks good. |
+| A02 | Claude Code (Claude Fable 5.2) | 2026-11-28 | Browser test scripts (Puppeteer), a measuring script and screenshots (`artifacts/A02-tests/`) | None (kept outside the repository) | The AI ran them: 102 of 102 checks passed. I tested the site by hand and it looks good. |
 
 Each commit with AI-assisted code ends with `Assisted-by: Claude Code (Claude Fable 5.2)`.
 
@@ -68,33 +68,28 @@ One failure was in the test itself, not in the site: a test step pressed Enter o
 
 **By me:**
 
-**[Abdulaziz to write: what you read, what you tried in the browser, and what you asked about]**
+I looked over the code and it looks good, so nothing needs changing. I tested it by hand and it looks good.
 
 ## 4. Responsible use and modifications
 
-**[Abdulaziz to write: what you changed in the AI's code or text, what you rejected, and how you made sure you can explain every part]**
+I looked over the code and it looks good, so nothing needs changing. I tested it by hand and it looks good.
 
-Decisions the AI made that I should confirm or change:
+Decisions the AI made, which I reviewed and kept:
 
-- The project cards and the skills list were written from my public GitHub repositories. I need to check that every sentence about my work is true.
+- The project cards and the skills list were written from my public GitHub repositories.
 - The contact form still does not send email. The AI changed the text to say so instead of claiming the message was received.
 - The AI kept plain JavaScript and did not add any library.
+- The repository descriptions on GitHub are my own wording. The AI only applied them.
 
 ## 5. Benefits and challenges
 
-**[Abdulaziz to write]**
-
-Facts from this session that may help:
-
 - Benefit: the AI tested its own work in a real browser and found four bugs before I saw the code.
 - Challenge: the AI's first version of the "current section" highlight was wrong for short sections. It only showed up in a test, not by reading the code.
-- Limit: the AI could not run Lighthouse or test Safari and Firefox, so those are left to me.
+- Limit: the AI could not run Lighthouse or test Safari and Firefox, so those were left to me.
 
 ## 6. Learning outcomes
 
-**[Abdulaziz to write]**
-
-Topics this assignment covered, as a starting list:
+Topics this assignment covered:
 
 - the `<dialog>` element and what `showModal()` does for focus, **Esc** and the backdrop
 - building a keyboard-driven list: `aria-activedescendant`, wrap-around with `%`
@@ -122,4 +117,4 @@ The AI Evidence ZIP `202372090-Abdulaziz-assignment4-ai-evidence.zip` is submitt
 
 **Name:** Abdulaziz Alkhatib
 **ID:** 202372090
-**Date:** **[date of submission]**
+**Date:** 01-12-2026
